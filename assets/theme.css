@@ -1,0 +1,75 @@
+/* 〈내 집이 던전이 됐더니, 남자들이 돌아가질 않습니다〉 사이트의 꼴(제작가이드 8-5 '작품마다의 꼴').
+   공통 틀 crack-site.css 다음에 ?v= 꼬리로 부른다. 자리와 차례는 건드리지 않는다.
+   방향: 늦여름 오후 금빛 볕의 시골 언덕집. 밀짚·흙·풀·바랜 천의 밝은 바탕, 횃불 주황과 풀색 강조.
+   디테일: 압정 꽂은 소문판 종이 같은 상자 모서리, 절 머리 앞의 횃불, 이용 안내 머리는 소문판 쪽지.
+   대비: 글 #3a2f22/바탕 #f3e9d2 10.8:1, 흐린 글 #6b5d49/바탕 5.3:1, /판2 4.9:1, 주황 #a8420c/바탕 5.0:1,
+   풀색 #4a6a24/바탕 5.2:1, 흰 글 #fff8ea/주황 5.8:1, 밝은 글 #f3e9d2/어두운 판 #2b2217 12.9:1. */
+:root{
+  --bg:#f3e9d2; --panel:#fbf5e6; --panel2:#ede1c4; --line:rgba(88,64,32,.22);
+  --text:#3a2f22; --muted:#6b5d49; --accent:#a8420c; --accent-ink:#fff8ea; --accent2:#4a6a24;
+  --paper:#fbf1d6;
+  --font-head:"Gaegu","Gowun Batang","Noto Sans KR",serif;
+  --font-label:"Gowun Batang","Noto Sans KR",serif;
+  --label-case:none; --label-track:.1em;
+  --radius:6px; --btn-radius:6px; --chip-radius:999px;
+  --frame:1px solid rgba(88,64,32,.3);
+  /* 밀짚결: 가는 세로 줄과 볕 번짐 */
+  --bg-art:radial-gradient(ellipse at 85% -10%,rgba(255,196,90,.38),transparent 55%),
+           repeating-linear-gradient(90deg,rgba(120,84,30,.035) 0 1px,transparent 1px 7px);
+  --head-mark:"";
+}
+body{font-size:16.5px}
+h3,.brand,.hero .one,.sec-head h2,.strip b,.pcard .nm b,.pm h3,.enter h2,footer.foot .last{font-weight:700}
+.sec-head h2{font-size:clamp(2.1rem,3.8vw,2.9rem)}
+.sec-head .idx::before{content:"";display:inline-block;width:.55rem;height:.95rem;margin-right:.55rem;vertical-align:-2px;border-radius:50% 50% 50% 50%/65% 65% 35% 35%;background:linear-gradient(#f2b233,var(--accent))}
+
+/* 머리 띠 */
+.hub{background:rgba(251,245,230,.85)}
+.topbar{border-bottom:2px dashed rgba(88,64,32,.3)}
+
+/* 제목: 글자 제목(제목 그림 전) */
+.hero .title,.hero .one{text-align:left}
+.hero .title{margin:.6rem 0 1rem;font-family:var(--font-head);font-weight:700;line-height:1.12;font-size:clamp(2.4rem,5.6vw,4.1rem);color:var(--text);letter-spacing:-.01em;text-wrap:balance}
+.hero .title em{font-style:normal;color:var(--accent)}
+.hero figcaption{background:linear-gradient(transparent,rgba(43,34,23,.82))}
+.hero figcaption b{color:#fff8ea}.hero figcaption span{color:#f1e6cc}
+
+/* 소문판 종이: 상자 모서리에 압정, 살짝 기운 종이 */
+.box{background:var(--paper);position:relative}
+.box::before{content:"";position:absolute;top:8px;right:10px;width:9px;height:9px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#e9a089,#a8420c 70%);box-shadow:1px 2px 2px rgba(60,40,20,.35)}
+.role-card::before,.rumor::before{z-index:2}
+.box.paper-tilt{transform:rotate(-.5deg)}
+.box.paper-tilt:nth-child(even){transform:rotate(.5deg)}
+.callout{border-left-color:var(--accent2)}
+
+/* 거르기·장소 탭: 바랜 천 조각 */
+.filters button{background:var(--panel)}
+.filters button[aria-pressed=true]{background:var(--accent);color:var(--accent-ink)}
+.ptabs button{background:var(--panel);border-style:dashed}
+.ptabs button[aria-selected=true]{border-style:solid}
+.who{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.4rem}
+.who button{min-height:36px;padding:0 .75rem;border:1px solid var(--line);border-radius:var(--chip-radius);background:var(--panel);cursor:pointer;font-size:.86rem}
+.who button:hover{border-color:var(--accent);color:var(--accent)}
+.place .area,.rumor .area{color:var(--accent2)}
+
+/* 인물 카드 그림 자리 */
+.pcard .ph img,.pm .pic img{background:var(--panel2)}
+.pm .pic img{background:var(--panel2)}
+.pm .x{background:var(--panel);color:var(--text)}
+dialog.pm::backdrop{background:rgba(43,34,23,.7)}
+
+/* 이용 안내 머리: 소문판 쪽지 */
+.manual>header{align-self:start;background:var(--paper);border:1px solid var(--line);border-radius:4px;padding:1rem 1.1rem 1.1rem;box-shadow:2px 3px 0 rgba(88,64,32,.15);position:relative}
+.manual>header::before{content:"";position:absolute;top:-5px;left:50%;width:11px;height:11px;margin-left:-5px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#e9a089,#a8420c 70%);box-shadow:1px 2px 2px rgba(60,40,20,.35)}
+.manual>header .n{color:var(--accent2)}
+
+/* 상태창 보기: 장부 */
+.code{background:#2b2217;color:#f3e9d2;border-color:#2b2217}
+.stat code{font-family:ui-monospace,"D2Coding",monospace;font-size:.84rem;color:var(--accent)}
+.glossary{display:grid;grid-template-columns:auto 1fr;gap:.35rem 1rem;margin:0;font-size:.93rem}
+.glossary dt{color:var(--accent)}.glossary dd{margin:0}
+.ladder li{background:var(--paper)}
+.enter{background:linear-gradient(var(--panel2),var(--bg));border-color:rgba(88,64,32,.3)}
+.ladder-arrow{color:var(--muted)}
+.fac .em{display:none}
+@media (prefers-reduced-motion:reduce){.box.paper-tilt{transform:none}}
